@@ -151,10 +151,23 @@ class _LoginViewState extends State<LoginView> {
 
     return Scaffold(
       backgroundColor: AppColors.background,
-      body: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
+      body: Stack(
+        children: [
+          Positioned.fill(
+            child: Image.asset(
+              'assets/images/cafe_bg.jpg',
+              fit: BoxFit.cover,
+            ),
+          ),
+          Positioned.fill(
+            child: Container(
+              color: Colors.white.withAlpha(225),
+            ),
+          ),
+          SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
             // Top Hero Banner with Cafe Wall Interior Image Background & Wave
             ClipPath(
               clipper: HeaderWaveClipper(),
@@ -189,37 +202,18 @@ class _LoginViewState extends State<LoginView> {
                         height: 110,
                         width: 110,
                         decoration: BoxDecoration(
-                          color: AppColors.background,
+                          color: Colors.white,
                           shape: BoxShape.circle,
                           border: Border.all(color: AppColors.secondary, width: 3),
                           boxShadow: [
                             BoxShadow(color: Colors.black.withAlpha(50), blurRadius: 10, offset: const Offset(0, 5)),
                           ],
                         ),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            const Icon(Icons.coffee, size: 32, color: AppColors.primary),
-                            const SizedBox(height: 2),
-                            const Text(
-                              "TEA",
-                              style: TextStyle(
-                                fontSize: 13,
-                                fontWeight: FontWeight.bold,
-                                color: AppColors.primary,
-                                fontFamily: 'serif',
-                              ),
-                            ),
-                            const Text(
-                              "– CAFE –",
-                              style: TextStyle(
-                                fontSize: 8,
-                                fontWeight: FontWeight.bold,
-                                color: AppColors.secondary,
-                                letterSpacing: 2.0,
-                              ),
-                            ),
-                          ],
+                        child: ClipOval(
+                          child: Image.asset(
+                            'assets/images/logo.png',
+                            fit: BoxFit.cover,
+                          ),
                         ),
                       ),
                       const SizedBox(height: 8),
@@ -227,8 +221,7 @@ class _LoginViewState extends State<LoginView> {
                         'Good Food • Good Mood',
                         style: TextStyle(
                           color: AppColors.secondaryLight,
-                          fontSize: 12,
-                          fontStyle: FontStyle.italic,
+                          fontSize: 20,
                         ),
                       ),
                     ],
@@ -431,7 +424,9 @@ class _LoginViewState extends State<LoginView> {
           ],
         ),
       ),
-    );
+    ],
+  ),
+);
   }
 }
 

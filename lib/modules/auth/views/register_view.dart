@@ -133,12 +133,25 @@ class _RegisterViewState extends State<RegisterView> {
 
     return Scaffold(
       backgroundColor: AppColors.background,
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
+      body: Stack(
+        children: [
+          Positioned.fill(
+            child: Image.asset(
+              'assets/images/cafe_bg.jpg',
+              fit: BoxFit.cover,
+            ),
+          ),
+          Positioned.fill(
+            child: Container(
+              color: Colors.white.withAlpha(225),
+            ),
+          ),
+          SafeArea(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
               // Back Button
               Align(
                 alignment: Alignment.topLeft,
@@ -177,7 +190,7 @@ class _RegisterViewState extends State<RegisterView> {
                   height: 110,
                   width: 110,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFFF8EB),
+                    color: Colors.white,
                     shape: BoxShape.circle,
                     border: Border.all(
                       color: const Color(0xFFD6A15D),
@@ -191,34 +204,11 @@ class _RegisterViewState extends State<RegisterView> {
                       ),
                     ],
                   ),
-                  child: const Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(
-                        Icons.coffee_rounded,
-                        size: 34,
-                        color: Color(0xFF224D35),
-                      ),
-                      SizedBox(height: 2),
-                      Text(
-                        "Shubh's",
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.bold,
-                          color: Color(0xFF224D35),
-                          fontFamily: 'serif',
-                        ),
-                      ),
-                      Text(
-                        '– CAFE –',
-                        style: TextStyle(
-                          fontSize: 8,
-                          fontWeight: FontWeight.bold,
-                          color: Color(0xFFB68B55),
-                          letterSpacing: 1.5,
-                        ),
-                      ),
-                    ],
+                  child: ClipOval(
+                    child: Image.asset(
+                      'assets/images/logo.png',
+                      fit: BoxFit.cover,
+                    ),
                   ),
                 ),
               ),
@@ -493,6 +483,8 @@ class _RegisterViewState extends State<RegisterView> {
             ],
           ),
         ),
+      ),
+        ],
       ),
     );
   }

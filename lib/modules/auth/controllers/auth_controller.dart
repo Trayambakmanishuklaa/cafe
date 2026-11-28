@@ -1,7 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 import '../../../app/core/errors/error_utils.dart';
 import '../../../app/core/storage/storage_service.dart';
 import '../../../app/routes/app_routes.dart';
@@ -11,7 +10,6 @@ import '../../../data/repositories/auth_repository.dart';
 class AuthController extends GetxController {
   final AuthRepository _authRepository = Get.find<AuthRepository>();
   final StorageService _storageService = Get.find<StorageService>();
-
   final Rxn<UserModel> currentUser = Rxn<UserModel>();
   final RxBool isLoading = false.obs;
   final RxString errorMessage = ''.obs;
@@ -21,7 +19,6 @@ class AuthController extends GetxController {
   final passwordController = TextEditingController();
   final nameController = TextEditingController();
   final phoneController = TextEditingController();
-
   final RxString selectedRole = 'CUSTOMER'.obs;
 
   @override
@@ -36,7 +33,7 @@ class AuthController extends GetxController {
     }
     restoreSession();
   }
-
+         
   Future<void> restoreSession() async {
     final token = await _storageService.getToken();
 
@@ -68,6 +65,7 @@ class AuthController extends GetxController {
           backgroundColor: Colors.red.withOpacity(0.1), colorText: Colors.red);
       return;
     }
+
 
     try {
       isLoading.value = true;
