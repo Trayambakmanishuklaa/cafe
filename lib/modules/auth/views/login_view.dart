@@ -31,66 +31,69 @@ class _LoginViewState extends State<LoginView> with TickerProviderStateMixin {
   static const Color textDark = Color(0xFF243D30);
 
   // Animations
-  late final AnimationController _pulseController;
-  late final Animation<double> _pulseAnimation;
+  AnimationController? _pulseController;
+  Animation<double>? _pulseAnimation;
 
-  late final AnimationController _entranceController;
-  late final Animation<double> _logoFade;
-  late final Animation<double> _logoScale;
-  late final Animation<Offset> _formSlide;
-  late final Animation<double> _formFade;
+  AnimationController? _entranceController;
+  Animation<double>? _logoFade;
+  Animation<double>? _logoScale;
+  Animation<Offset>? _formSlide;
+  Animation<double>? _formFade;
 
   @override
   void initState() {
     super.initState();
-
-    // Pulse animation for logo
-    _pulseController = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 3),
-    )..repeat(reverse: true);
-
-    _pulseAnimation = Tween<double>(begin: 0.98, end: 1.05).animate(
-      CurvedAnimation(parent: _pulseController, curve: Curves.easeInOut),
-    );
-
-    // Entrance sequence animations
-    _entranceController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 1200),
-    );
-
-    _logoFade = CurvedAnimation(
-      parent: _entranceController,
-      curve: const Interval(0.0, 0.4, curve: Curves.easeOut),
-    );
-
-    _logoScale = Tween<double>(begin: 0.8, end: 1.0).animate(
-      CurvedAnimation(
-        parent: _entranceController,
-        curve: const Interval(0.0, 0.5, curve: Curves.easeOutBack),
-      ),
-    );
-
-    _formSlide = Tween<Offset>(
-      begin: const Offset(0, 0.15),
-      end: Offset.zero,
-    ).animate(
-      CurvedAnimation(
-        parent: _entranceController,
-        curve: const Interval(0.2, 0.8, curve: Curves.easeOutCubic),
-      ),
-    );
-
-    _formFade = CurvedAnimation(
-      parent: _entranceController,
-      curve: const Interval(0.2, 0.8, curve: Curves.easeOut),
-    );
-
-    _entranceController.forward();
-
-    // Initialize Video Background
+    _initAnimations();
     _initVideoPlayer();
+  }
+
+  void _initAnimations() {
+    if (_entranceController == null) {
+      // Pulse animation for logo
+      _pulseController = AnimationController(
+        vsync: this,
+        duration: const Duration(seconds: 3),
+      )..repeat(reverse: true);
+
+      _pulseAnimation = Tween<double>(begin: 0.98, end: 1.05).animate(
+        CurvedAnimation(parent: _pulseController!, curve: Curves.easeInOut),
+      );
+
+      // Entrance sequence animations
+      _entranceController = AnimationController(
+        vsync: this,
+        duration: const Duration(milliseconds: 1200),
+      );
+
+      _logoFade = CurvedAnimation(
+        parent: _entranceController!,
+        curve: const Interval(0.0, 0.4, curve: Curves.easeOut),
+      );
+
+      _logoScale = Tween<double>(begin: 0.8, end: 1.0).animate(
+        CurvedAnimation(
+          parent: _entranceController!,
+          curve: const Interval(0.0, 0.5, curve: Curves.easeOutBack),
+        ),
+      );
+
+      _formSlide = Tween<Offset>(
+        begin: const Offset(0, 0.15),
+        end: Offset.zero,
+      ).animate(
+        CurvedAnimation(
+          parent: _entranceController!,
+          curve: const Interval(0.2, 0.8, curve: Curves.easeOutCubic),
+        ),
+      );
+
+      _formFade = CurvedAnimation(
+        parent: _entranceController!,
+        curve: const Interval(0.2, 0.8, curve: Curves.easeOut),
+      );
+
+      _entranceController!.forward();
+    }
   }
 
   Future<void> _initVideoPlayer() async {
@@ -107,7 +110,6 @@ class _LoginViewState extends State<LoginView> with TickerProviderStateMixin {
         });
       }
     } catch (_) {
-      // If local video asset is missing or fails, luxury fallback gradient shows seamlessly
       if (mounted) {
         setState(() {
           _isVideoInitialized = false;
@@ -120,8 +122,8 @@ class _LoginViewState extends State<LoginView> with TickerProviderStateMixin {
   void dispose() {
     _videoController?.pause();
     _videoController?.dispose();
-    _pulseController.dispose();
-    _entranceController.dispose();
+    _pulseController?.dispose();
+    _entranceController?.dispose();
     super.dispose();
   }
 
@@ -184,7 +186,14 @@ class _LoginViewState extends State<LoginView> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
+    _initAnimations();
     final controller = Get.find<AuthController>();
+
+    final logoFadeAnim = _logoFade ?? const AlwaysStoppedAnimation(1.0);
+    final logoScaleAnim = _logoScale ?? const AlwaysStoppedAnimation(1.0);
+    final pulseAnim = _pulseAnimation ?? const AlwaysStoppedAnimation(1.0);
+    final formSlideAnim = _formSlide ?? const AlwaysStoppedAnimation(Offset.zero);
+    final formFadeAnim = _formFade ?? const AlwaysStoppedAnimation(1.0);
 
     return Scaffold(
       backgroundColor: Colors.black,
@@ -248,13 +257,13 @@ class _LoginViewState extends State<LoginView> with TickerProviderStateMixin {
 
                   // Animated Logo & Tagline Header
                   FadeTransition(
-                    opacity: _logoFade,
+                    opacity: logoFadeAnim,
                     child: ScaleTransition(
-                      scale: _logoScale,
+                      scale: logoScaleAnim,
                       child: Column(
                         children: [
                           ScaleTransition(
-                            scale: _pulseAnimation,
+                            scale: pulseAnim,
                             child: Container(
                               height: 110,
                               width: 110,
@@ -305,9 +314,9 @@ class _LoginViewState extends State<LoginView> with TickerProviderStateMixin {
 
                   // Animated Login Form Section
                   SlideTransition(
-                    position: _formSlide,
+                    position: formSlideAnim,
                     child: FadeTransition(
-                      opacity: _formFade,
+                      opacity: formFadeAnim,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -445,7 +454,7 @@ class _LoginViewState extends State<LoginView> with TickerProviderStateMixin {
                                         const SizedBox(width: 12),
                                         Container(
                                           padding: const EdgeInsets.all(6),
-                                          decoration: BoxDecoration(
+                                          decoration: const BoxDecoration(
                                             color: goldenAccent,
                                             shape: BoxShape.circle,
                                           ),
