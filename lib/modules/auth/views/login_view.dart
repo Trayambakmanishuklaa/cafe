@@ -18,21 +18,24 @@ class _LoginViewState extends State<LoginView> with SingleTickerProviderStateMix
   bool _obscurePassword = true;
   bool _rememberMe = false;
 
-  late AnimationController _floatingController;
+  AnimationController? _floatingController;
 
-  @override
-  void initState() {
-    super.initState();
-
-    _floatingController = AnimationController(
+  void _ensureFloatingController() {
+    _floatingController ??= AnimationController(
       vsync: this,
       duration: const Duration(seconds: 3),
     )..repeat();
   }
 
   @override
+  void initState() {
+    super.initState();
+    _ensureFloatingController();
+  }
+
+  @override
   void dispose() {
-    _floatingController.dispose();
+    _floatingController?.dispose();
     super.dispose();
   }
 
@@ -166,6 +169,7 @@ class _LoginViewState extends State<LoginView> with SingleTickerProviderStateMix
 
   @override
   Widget build(BuildContext context) {
+    _ensureFloatingController();
     final controller = Get.find<AuthController>();
 
     return Scaffold(
@@ -219,9 +223,10 @@ class _LoginViewState extends State<LoginView> with SingleTickerProviderStateMix
 
                       // Circular Cafe Logo Badge with Floating Animation
                       AnimatedBuilder(
-                        animation: _floatingController,
+                        animation: _floatingController!,
                         builder: (context, child) {
-                          final offset = sin(_floatingController.value * 2 * pi) * 6;
+                          final value = _floatingController?.value ?? 0.0;
+                          final offset = sin(value * 2 * pi) * 6;
 
                           return Transform.translate(
                             offset: Offset(0, offset),
