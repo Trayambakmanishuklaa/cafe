@@ -157,6 +157,7 @@ class _LoginViewState extends State<LoginView> {
             child: Image.asset(
               'assets/images/cafe_bg.jpg',
               fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) => Container(color: AppColors.background),
             ),
           ),
           Positioned.fill(
