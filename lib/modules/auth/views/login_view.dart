@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
@@ -13,9 +14,27 @@ class LoginView extends StatefulWidget {
   State<LoginView> createState() => _LoginViewState();
 }
 
-class _LoginViewState extends State<LoginView> {
+class _LoginViewState extends State<LoginView> with SingleTickerProviderStateMixin {
   bool _obscurePassword = true;
   bool _rememberMe = false;
+
+  late AnimationController _floatingController;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _floatingController = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 3),
+    )..repeat();
+  }
+
+  @override
+  void dispose() {
+    _floatingController.dispose();
+    super.dispose();
+  }
 
   Widget _buildNeumorphicTextField({
     required TextEditingController controller,
@@ -198,24 +217,42 @@ class _LoginViewState extends State<LoginView> {
                     children: [
                       const SizedBox(height: 24),
 
-                      // Circular Cafe Logo Badge
-                      Container(
-                        height: 110,
-                        width: 110,
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          shape: BoxShape.circle,
-                          border: Border.all(color: AppColors.secondary, width: 3),
-                          boxShadow: [
-                            BoxShadow(color: Colors.black.withAlpha(50), blurRadius: 10, offset: const Offset(0, 5)),
-                          ],
-                        ),
-                        child: ClipOval(
-                          child: Image.asset(
-                            'assets/images/logo.png',
-                            fit: BoxFit.cover,
-                          ),
-                        ),
+                      // Circular Cafe Logo Badge with Floating Animation
+                      AnimatedBuilder(
+                        animation: _floatingController,
+                        builder: (context, child) {
+                          final offset = sin(_floatingController.value * 2 * pi) * 6;
+
+                          return Transform.translate(
+                            offset: Offset(0, offset),
+                            child: Container(
+                              height: 110,
+                              width: 110,
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: AppColors.secondary,
+                                  width: 3,
+                                ),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: Colors.black.withAlpha(50),
+                                    blurRadius: 15,
+                                    spreadRadius: 2,
+                                    offset: Offset(0, 8 + offset.abs()),
+                                  ),
+                                ],
+                              ),
+                              child: ClipOval(
+                                child: Image.asset(
+                                  'assets/images/logo.png',
+                                  fit: BoxFit.cover,
+                                ),
+                              ),
+                            ),
+                          );
+                        },
                       ),
                       const SizedBox(height: 8),
                       const Text(
