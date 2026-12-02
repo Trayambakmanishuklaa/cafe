@@ -50,6 +50,14 @@ class StorageService extends GetxService {
     return _prefs.getString(ApiConstants.userKey);
   }
 
+  Future<void> setOnboardingCompleted() async {
+    await _prefs.setBool('IS_ONBOARDING_COMPLETED', true);
+  }
+
+  bool isOnboardingCompleted() {
+    return _prefs.getBool('IS_ONBOARDING_COMPLETED') ?? false;
+  }
+
   Future<void> clearAll() async {
     try {
       await _secureStorage.deleteAll();

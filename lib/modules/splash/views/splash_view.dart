@@ -28,6 +28,8 @@ class _SplashViewState extends State<SplashView> {
 
     if ((token != null && token.isNotEmpty) || (userRaw != null && userRaw.isNotEmpty)) {
       Get.offAllNamed(AppRoutes.NAVIGATION);
+    } else if (!storage.isOnboardingCompleted()) {
+      Get.offAllNamed(AppRoutes.ONBOARDING);
     } else {
       Get.offAllNamed(AppRoutes.LOGIN);
     }
